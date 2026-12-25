@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChainSentry</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/dashboard.css">
+<script src="/dashboard.js" defer></script>
+</head>
+<body>
+<form id="login" hidden>
+  <label for="key">API key</label>
+  <p>ChainSentry prints a link with the key when it starts. You can also paste the key here.</p>
+  <input id="key" type="password" autocomplete="off" required>
+  <button>Open dashboard</button>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <span class="name">ChainSentry</span>
+    <span id="contract"></span>
+  </header>
+
+  <section class="status" id="status" aria-live="polite">
+    <h1 id="headline">Checking the evidence</h1>
+    <p id="detail"></p>
+    <div class="actions">
+      <button id="verify">Check evidence</button>
+      <button id="anchor" class="quiet">Seal waiting alerts</button>
+      <button id="tamper" class="danger" hidden>Edit an alert as an intruder</button>
+    </div>
+    <ul id="findings"></ul>
+  </section>
+
+  <section>
+    <h2>Sealed batches</h2>
+    <ol id="batches"></ol>
+  </section>
+
+  <section class="split">
+    <div>
+      <div class="bar">
+        <h2>Alerts</h2>
+        <label>Show <select id="filter"><option value="">all types</option></select></label>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Severity</th><th>Type</th><th>Source</th><th class="num">Requests</th><th>Last seen (UTC)</th><th>Batch</th></tr></thead>
+          <tbody id="alerts"></tbody>
+        </table>
+      </div>
+    </div>
+    <aside id="panel" aria-live="polite"><p class="hint">Select an alert to see why it was raised.</p></aside>
+  </section>
+</div>
+</body>
+</html>

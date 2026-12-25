@@ -1,0 +1,366 @@
+{
+  "contractName": "EvidenceRegistry",
+  "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+  "sourceSha256": "cf47b5013c4ab26d1ee2c0b1a97e581c3b14c23ba05e45d250ea5f584faaaa1b",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "EmptyBatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotPendingOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotSensor",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "RootAlreadyAnchored",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnknownBatch",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroAddress",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "batchId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sensor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "modelHash",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "alertCount",
+          "type": "uint32"
+        }
+      ],
+      "name": "BatchAnchored",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sensor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "SensorUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "modelHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "alertCount",
+          "type": "uint32"
+        }
+      ],
+      "name": "anchor",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "batchId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "batchCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        }
+      ],
+      "name": "findBatch",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "found",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "batchId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "batchId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getBatch",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "root",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "modelHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "sensor",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "anchoredAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "alertCount",
+              "type": "uint32"
+            }
+          ],
+          "internalType": "struct EvidenceRegistry.Batch",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "isSensor",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "sensor",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "allowed",
+          "type": "bool"
+        }
+      ],
+      "name": "setSensor",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "batchId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "alertHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32[]",
+          "name": "proof",
+          "type": "bytes32[]"
+        }
+      ],
+      "name": "verifyAlert",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600f57600080fd5b50600080546001600160a01b03191633908117825580825260026020526040808320805460ff19166001179055519091907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0908290a36040516001815233907f423b2edb99892aec3021840a9c29c41a4ac84559ca1d8bce394304ba784292b59060200160405180910390a2610a11806100aa6000396000f3fe608060405234801561001057600080fd5b50600436106100a95760003560e01c80638da5cb5b116100715780638da5cb5b1461017e578063bde2457c146101a9578063e30c3978146101d3578063f2fde38b146101e6578063f848b148146101f9578063ff4d4e1e1461020c57600080fd5b806306f13056146100ae5780635ac44282146100c557806369c995851461012e57806376d82e161461016157806379ba509714610174575b600080fd5b6003545b6040519081526020015b60405180910390f35b6100d86100d3366004610828565b61021f565b6040516100bc919081518152602080830151908201526040808301516001600160a01b03169082015260608083015167ffffffffffffffff169082015260809182015163ffffffff169181019190915260a00190565b61015161013c36600461085d565b60026020526000908152604090205460ff1681565b60405190151581526020016100bc565b6100b261016f36600461087f565b6102f3565b61017c6104f0565b005b600054610191906001600160a01b031681565b6040516001600160a01b0390911681526020016100bc565b6101bc6101b7366004610828565b610573565b6040805192151583526020830191909152016100bc565b600154610191906001600160a01b031681565b61017c6101f436600461085d565b6105a9565b6101516102073660046108c1565b61064c565b61017c61021a366004610947565b610777565b6040805160a081018252600080825260208201819052918101829052606081018290526080810191909152600354821061026c5760405163119a762760e01b815260040160405180910390fd5b6003828154811061027f5761027f610983565b60009182526020918290206040805160a081018252600393909302909101805483526001810154938301939093526002909201546001600160a01b03811692820192909252600160a01b820467ffffffffffffffff166060820152600160e01b90910463ffffffff16608082015292915050565b3360009081526002602052604081205460ff1661032357604051630d4951b360e21b815260040160405180910390fd5b831580610334575063ffffffff8216155b156103525760405163c2e5347d60e01b815260040160405180910390fd5b6000848152600460205260409020541561037f57604051636a95bdbf60e01b815260040160405180910390fd5b5060035461038e8160016109af565b600085815260046020908152604080832093909355825160a0810184528781528082018781523382860181815267ffffffffffffffff4281166060860190815263ffffffff8b811660808801818152600380546001810182559b81905298519a9098027fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b81019a909a5595517fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85c8a015592517fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85d909801805491519651909316600160e01b026001600160e01b0396909216600160a01b026001600160e01b03199091166001600160a01b03909816979097179690961793909316949094179091558351878152918201529091869184917f8325744636cff904dfbe8fc98a00d53b9284e9e4921cda011d344b9dd24bc10b910160405180910390a49392505050565b6001546001600160a01b0316331461051b57604051630614e5c760e21b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600080546001600160a01b03199081163317909155600180549091169055565b6000818152600460205260408120548190801561059b57600161059681836109c8565b61059f565b6000805b9250925050915091565b6000546001600160a01b031633146105d4576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0381166105fb5760405163d92e233d60e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009190a350565b60035460009085106106715760405163119a762760e01b815260040160405180910390fd5b604051600060208201819052602182018690529060410160405160208183030381529060405280519060200120905060005b838110156107485760008585838181106106bf576106bf610983565b90506020020135905080831061070857604051600160f81b602082015260218101829052604181018490526061016040516020818303038152906040528051906020012061073d565b604051600160f81b60208201526021810184905260418101829052606101604051602081830303815290604052805190602001205b9250506001016106a3565b506003868154811061075c5761075c610983565b60009182526020909120600390910201541495945050505050565b6000546001600160a01b031633146107a2576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0382166107c95760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b038216600081815260026020908152604091829020805460ff191685151590811790915591519182527f423b2edb99892aec3021840a9c29c41a4ac84559ca1d8bce394304ba784292b5910160405180910390a25050565b60006020828403121561083a57600080fd5b5035919050565b80356001600160a01b038116811461085857600080fd5b919050565b60006020828403121561086f57600080fd5b61087882610841565b9392505050565b60008060006060848603121561089457600080fd5b8335925060208401359150604084013563ffffffff811681146108b657600080fd5b809150509250925092565b600080600080606085870312156108d757600080fd5b8435935060208501359250604085013567ffffffffffffffff8111156108fc57600080fd5b8501601f8101871361090d57600080fd5b803567ffffffffffffffff81111561092457600080fd5b8760208260051b840101111561093957600080fd5b949793965060200194505050565b6000806040838503121561095a57600080fd5b61096383610841565b91506020830135801515811461097857600080fd5b809150509250929050565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b808201808211156109c2576109c2610999565b92915050565b818103818111156109c2576109c261099956fea264697066735822122065401215ae2ece33f551449ef0b29a75ac558e463ed51a7a3c0aa94f05da130b64736f6c634300081c0033"
+}

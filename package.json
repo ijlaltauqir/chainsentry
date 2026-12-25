@@ -1,0 +1,19 @@
+{
+  "name": "chainsentry-contracts",
+  "private": true,
+  "type": "module",
+  "description": "Contract build and local chain for ChainSentry. The Python package does not need Node to run.",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "compile:check": "node scripts/compile.mjs --check",
+    "chain": "hardhat node"
+  },
+  "devDependencies": {
+    "hardhat": "3.25.0",
+    "solc": "0.8.28"
+  },
+  "overrides": {
+    "tmp": "^0.2.5",
+    "zod": "^4.6.6"
+  }
+}
